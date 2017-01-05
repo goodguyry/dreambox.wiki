@@ -2,16 +2,20 @@
 
 ## Getting Started
 
-Initialize a new project using this box by running the following commands:
+**To use the example Vagrantfile as a starting point**, pull [the example Vagrantfile](../blob/master/Vagrantfile-example) into your project directory:
 
 ```shell
-vagrant init goodguyry/dreambox
-vagrant up
+curl https://raw.githubusercontent.com/goodguyry/dreambox/master/Vagrantfile-example > Vagrantfile
 ```
 
-To use this box with an existing project, use the following in your Vagrantfile:
+**To add Dreambox to an existing project**, add the following to your project's Vagrantfile:
 
 ```ruby
 config.vm.box = "goodguyry/dreambox"
-config.vm.box_url = "https://atlas.hashicorp.com/goodguyry/boxes/dreambox"
+```
+
+**Or, start from scratch** by initializing a new project using this box:
+
+```shell
+vagrant init goodguyry/dreambox
 ```
