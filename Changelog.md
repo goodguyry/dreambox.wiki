@@ -1,5 +1,3 @@
-# Changelog
-
 ## v0.2.0
 
 BREAKING CHANGES: See [Upgrading-Dreambox](Upgrading-Dreambox)
