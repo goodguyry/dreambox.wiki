@@ -1,4 +1,4 @@
-For information about using Dreambox in your project, see [Getting Started](Dreambox).
+For information about using Dreambox in your project, see [Getting Started](Home).
 
 ## Build with Vagrant
 
