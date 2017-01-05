@@ -1,6 +1,4 @@
-# Dreambox Wiki
-
-## Getting Started
+## Getting Started with Dreambox
 
 _Choose one of the following methods for getting started with Dreambox:_
 
