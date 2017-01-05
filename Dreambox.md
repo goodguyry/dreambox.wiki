@@ -1,5 +1,3 @@
-# Dreambox
-
 ## Getting Started
 
 **To use the example Vagrantfile as a starting point**, pull [the example Vagrantfile](../blob/master/Vagrantfile-example) into your project directory:
