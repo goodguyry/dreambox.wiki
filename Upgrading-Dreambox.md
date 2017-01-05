@@ -1,6 +1,6 @@
-# Upgrading from v0.1.x to v0.2.x
+## Upgrading from v0.1.x to v0.2.x
 
-## Vagrantfile changes
+### Vagrantfile changes
 
 There are several breaking changes in the Vagrantfile requirements for Dreambox v0.2.x.
 
