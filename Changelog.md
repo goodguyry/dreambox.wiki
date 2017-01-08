@@ -1,6 +1,11 @@
+## 0.2.1
+
+- Adds missing Vagrantfile template
+- Moves documentation to [the Wiki](Home)
+
 ## 0.2.0
 
-BREAKING CHANGES: See [Upgrading-Dreambox](Upgrading-Dreambox)
+**BREAKING CHANGES: See [Upgrading-Dreambox](Upgrading-Dreambox)**
 
 - Removes ModSecurity
 - Fixed MySql autostart ([#9](../issues/9))
