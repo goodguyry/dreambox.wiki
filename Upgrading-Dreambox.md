@@ -1,11 +1,13 @@
-## Upgrading from v0.1.x to v0.2.x
+## Upgrading from `0.1.x` to `0.2.x`
 
 ### Vagrantfile changes
 
-There are several breaking changes in the Vagrantfile requirements for Dreambox v0.2.x.
+There are several breaking changes in the Vagrantfile requirements for Dreambox `0.2.x`.
 
 - `$user_vars` must now be set _outside_ of the `Vagrant.configure` object
 - Dreambox will automatically set the main sync folder for you
-- Dreambox will automatically run `user_setup` for you, so remove its provision statement from your Vagrantfile
+- Dreambox will automatically run `user_setup` for you; remove its provision statement from your `v0.2.x` Vagrantfile
 
-See the [example Vagrantfile](../blob/master/Vagrantfile-example) for more.
+See the [example Vagrantfile][example] for more.
+
+[example]: ../blob/master/Vagrantfile-example

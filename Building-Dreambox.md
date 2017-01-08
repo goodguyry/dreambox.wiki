@@ -1,8 +1,8 @@
-For information about using Dreambox in your project, see [Getting Started](Home).
+For information about using Dreambox in your project, see [Getting Started][getting_started].
 
 ## Build with Vagrant
 
-This project makes use of [Vagrant's Multi-Machine feature](https://www.vagrantup.com/docs/multi-machine/).
+This project makes use of [Vagrant's Multi-Machine feature](https://www.vagrantup.com/docs/multi-machine/), which requires a machine's name be passed to Vagrant commands (`up`, `ssh` and `destroy`).
 
 I recommend using the [Vagrant::Ghost](https://github.com/10up/vagrant-ghost) plugin to help manage the host names for these test builds.
 
@@ -17,7 +17,7 @@ vagrant up test
 vagrant ssh test
 ```
 
-**host**: [dreambox.test](http://dreambox.test)
+**host**: <http://dreambox.test>
 
 ### Development build
 
@@ -30,11 +30,11 @@ vagrant up dev
 vagrant ssh dev
 ```
 
-**host**: [dreambox.dev](http://dreambox.dev)
+**host**: <http://dreambox.dev>
 
 ## Build with Packer
 
-Building with [Packer](https://www.packer.io/) will build a more accurate box, but takes quite a bit longer. If you don't already have Packer installed, you can install it via [Homebrew](http://brew.sh/) by running `brew install packer` or [download it from packer.io](https://www.packer.io/downloads.html)
+Building with [Packer](https://www.packer.io/) may build a more accurate box, but takes quite a bit longer. If you don't already have Packer installed, you can [download it from packer.io](https://www.packer.io/downloads.html) or install it via [Homebrew](http://brew.sh/) by running `brew install packer`.
 
 ```shell
 # From the dreambox project root
@@ -44,5 +44,8 @@ Building with [Packer](https://www.packer.io/) will build a more accurate box, b
 The `build` script will build the box locally and add it to Vagrant so you can then test with an existing project.
 
 ```ruby
+# Use the pre-release version in a project's Vagrantfile
 config.vm.box = "dreambox_pre"
 ```
+
+[getting_started]: Home
