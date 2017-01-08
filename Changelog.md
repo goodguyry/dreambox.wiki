@@ -1,4 +1,4 @@
-## v0.2.0
+## 0.2.0
 
 BREAKING CHANGES: See [Upgrading-Dreambox](Upgrading-Dreambox)
 
@@ -11,7 +11,7 @@ BREAKING CHANGES: See [Upgrading-Dreambox](Upgrading-Dreambox)
 - Adds packaged Vagrantfile to simplify the setup process
 - Fixes a build error when `dropbox_pre` isn't found
 
-## v0.1.1
+## 0.1.1
 
 - Added a Dreambox Message of the Day (motd)
 - Fixed an issue preventing sites from displaying when accessed via IP address
@@ -24,6 +24,6 @@ BREAKING CHANGES: See [Upgrading-Dreambox](Upgrading-Dreambox)
 - Updated broken package source URLs
 - Enabled and loaded shared Apache modules
 
-## v0.1.0
+## 0.1.0
 
 Initial release
