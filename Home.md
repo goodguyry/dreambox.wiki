@@ -3,6 +3,7 @@
 I recommend starting with [the example Vagrantfile][example] and going from there. 
 
 ```shell
+# Run this from your project root
 curl https://raw.githubusercontent.com/goodguyry/dreambox/master/Vagrantfile-example > Vagrantfile
 ```
 
