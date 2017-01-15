@@ -16,7 +16,8 @@ A user setup script is _automatically run_ by Dreambox during `vagrant up`. The 
 $user_vars = {
   'DREAMBOX_USER_NAME' => 'my-user',      # DreamHost username
   'DREAMBOX_SITE_ROOT' => 'example.com',  # Site root directory
-  'DREAMBOX_PROJECT_DIR' => 'web'         # Relative to project root
+  'DREAMBOX_PROJECT_DIR' => 'web' ,       # Relative to project root
+  "ENABLE_SSL" => true                    # Defaults to false
 }
 ```
 
