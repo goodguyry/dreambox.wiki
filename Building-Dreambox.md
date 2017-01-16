@@ -2,19 +2,18 @@ For information about using Dreambox in your project, see [Getting Started][gett
 
 ## Build with Vagrant
 
-This project makes use of [Vagrant's Multi-Machine feature](https://www.vagrantup.com/docs/multi-machine/), which requires a machine's name be passed to Vagrant commands (`up`, `ssh` and `destroy`).
-
-I recommend using the [Vagrant::Ghost](https://github.com/10up/vagrant-ghost) plugin to help manage the host names for these test builds.
+This project makes use of [Vagrant's Multi-Machine feature](https://www.vagrantup.com/docs/multi-machine/). I recommend using the [Vagrant::Ghost](https://github.com/10up/vagrant-ghost) plugin to help manage the host names for these test builds.
 
 ### Test build
 
 Build the `test` machine to test the provisioner, added features, etc. This builds a production-ready version of Dreambox for testing updates.
 
 ```shell
-# To create the test box
-vagrant up test
+# The test VM is the primary machine
+# No need to specify by name
+vagrant up
 # To SSH into the test box
-vagrant ssh test
+vagrant ssh
 ```
 
 **host**: <http://dreambox.test>
@@ -24,7 +23,8 @@ vagrant ssh test
 Build the `dev` machine to install or troubleshoot new software installations. This box builds a base Ubuntu 12.04 box with no packages installed. See the `src` directory for example compile scripts when adding new software.
 
 ```shell
-# To create the development box
+# The development VM will not autostart
+# It must be specified by name
 vagrant up dev
 # To SSH into the development box
 vagrant ssh dev
