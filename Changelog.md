@@ -1,11 +1,21 @@
+**BREAKING CHANGES on 0.2.x: See [Upgrading-Dreambox](Upgrading-Dreambox)**
+
+## 0.2.2
+
+- Updates MySQL to use readline
+- Updates PHP to 5.6.29
+- Updates Apache to 2.2.31
+- Sets `test` as primary development VM and prevents `dev` autostart
+- Removes `userdel` from `user_setup`
+- Updates motd with Wiki links
+- Adds initial SSL support
+
 ## 0.2.1
 
 - Adds missing Vagrantfile template
 - Moves documentation to [the Wiki](Home)
 
 ## 0.2.0
-
-**BREAKING CHANGES: See [Upgrading-Dreambox](Upgrading-Dreambox)**
 
 - Removes ModSecurity
 - Fixed MySql autostart ([#9](../issues/9))
