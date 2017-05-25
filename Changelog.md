@@ -1,5 +1,16 @@
 **BREAKING CHANGES on 0.2.x: See [Upgrading-Dreambox](Upgrading-Dreambox)**
 
+## 0.2.3
+
+- Fixes invalid MySQL socket path ([#25](../issues/25)) ([@meowsus](../../../meowsus))
+- Adds Git ([@jbtule](../../../jbtule))
+- Adds Ruby 1.8 ([@jbtule](../../../jbtule))
+- Adds public folder setting ([@jbtule](../../../jbtule))
+- Reverts `useradd` removal ([@jbtule](../../../jbtule))
+  - Sets correct sync folder permissions
+  - Adds user to `sudoers`
+  - Allows for logging in with new provisioned user
+
 ## 0.2.2
 
 - Updates MySQL to use readline
@@ -18,7 +29,7 @@
 ## 0.2.0
 
 - Removes ModSecurity
-- Fixed MySql autostart ([#9](../issues/9))
+- Fixed MySql autostart ([#9](../issues/9)) ([@NReilingh](../../../NReilingh))
 - `user_setup` no longer creates a user
 - The main sync folder for the web root is now created automatically
 - Adds example Vagrantfile

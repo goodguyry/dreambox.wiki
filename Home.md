@@ -19,6 +19,7 @@ $user_vars = {
   'DREAMBOX_PROJECT_DIR' => 'web' ,       # Relative to project root
   "ENABLE_SSL" => true                    # Defaults to false
   'DREAMBOX_SITE_NAME' => 'example.dev',  # Use local site's TLD
+  'DREAMBOX_PUBLIC_SITE_ROOT' => 'public' # Optional path to public folder
 }
 ```
 
