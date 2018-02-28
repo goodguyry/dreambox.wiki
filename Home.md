@@ -1,183 +1,5 @@
 ## Getting Started with Dreambox
 
-I recommend starting with [the example Vagrantfile][example] and going from there. 
-
-```shell
-# Run this from your project root
-curl https://raw.githubusercontent.com/goodguyry/dreambox/master/Vagrantfile-example > Vagrantfile
-```
-
-Dreambox is meant to replicate DreamHost's shared hosting environment. In order to ensure your local setup matches that of your hosting environment, update the `$user_vars` values in [the example Vagrantfile][example] to match your Dreamhost setup.
-
-A user setup script is _automatically run_ by Dreambox during `vagrant up`. The following Hash **must** be in your Vagrantfile for Dreambox to provision correctly:
-
-```ruby
-# Environment variables for automating user_setup
-$user_vars = {
-  'DREAMBOX_USER_NAME' => 'my-user',      # DreamHost username
-  'DREAMBOX_SITE_ROOT' => 'example.com',  # Site root directory
-  'DREAMBOX_PROJECT_DIR' => 'web' ,       # Relative to project root
-  "ENABLE_SSL" => true                    # Defaults to false
-  'DREAMBOX_SITE_NAME' => 'example.dev',  # Use local site's TLD
-  'DREAMBOX_PUBLIC_SITE_ROOT' => 'public' # Optional path to public folder
-}
-```
-
-In the above example, the web root would be at `/home/my-user/example.com`.
-
-#### Box Config
-
-`name`  
-Default: `'dreambox'`  
-> The box name, used for the SSL certificate name, as well as the VM name.
-
-```yaml
-name: 'dreambox'
-```
-
-`php`  
-Default: `'5'`  
-Options: `5`, `7`  
-> The version of PHP to be installed. Only one value may be set per box.
-
-```yaml
-php: '5'
-```
-
-`ssl`  
-Default: `false`   
-> Enable/disble SSL for all sites; can be overridden by a site's `ssl` value.
-
-```yaml
-ssl: false
-```
-
-`host`  
-> The main hostname. Useful for having each site be a subdomain off the same domain.
-
-```yaml
-host: dreambox.dev
-```
-
-#### Sites
-
-Dictionaries, each representing one site to be created. The root of each dictionary is the site name.
-
-```yaml
-sites:
-  'dreambox':
-    username: 'db_user'
-    root: 'dreambox.com'
-    public: 'html'
-    local_root: 'web/'
-    host: 'www.dreambox.test'
-    aliases:
-      - 'dreambox.test'
-      - '*.dreambox.test'
-    subdomains:
-      app: 'app/'
-      help: 'app/help/'
-    ssl: true
-```
-
-**Required**
-
-`username`  
-> The site's DreamHost username.
-
-```yaml
-username: 'db_user'
-```
-
-`root`  
-> The site's root directory.
-
-```yaml
-root: 'dreambox.com'
-```
-
-`local_root`  
-> The path to the local directory holding the site files, relative to project root. A trailing slash is not required.
-
-```yaml
-local_root: 'web/'
-```
-
-`host`  
-> The main hostname for the site, used in SSL config as well as the Apache config `ServerName`.
-
-```yaml
-host: 'www.dreambox.test'
-```
-
-**Optional**
-
-`aliases`  
-> A list of values used in the Apache config `ServerAlias`.
-
-```yaml
-aliases:
-  - 'dreambox.test'
-  - '*.dreambox.test'
-
-# - or -
-
-aliases: [ 'dreambox.test', '*.dreambox.test' ]
-```
-
-`public`  
-> The name of the directory from which the sites files will be served, if different from `root`.
-
-```yaml
-public: 'html'
-```
-
-`subdomains`  
-> A dictionary of `key: value` pairs describing the subdomains to create for the site, with the `key` being the subdomain name and the `value` being the directory path relative to the `root`. A trailing slash is not required.
-
-```yaml
-subdomains:
-  app: 'app/'
-  help: 'app/help/'
-
-# - or -
-
-subdomains: { app: 'app/', help: 'app/help/' }
-```
-
-`ssl`  
-> A boolean value for whether or not to enable SSL for this site. This value will override the globally set value.
-
-```yaml
-ssl: true
-```
-
-#### Example `vm-config.yaml`
-
-```yaml
-# vm-config.yaml
-name: 'dreambox'
-php: '7'
-ssl: true
-
-sites:
-  'dreambox':
-    username: 'db_user'
-    root: 'dreambox.com'
-    public: 'html'
-    local_root: 'web/'
-    host: 'www.dreambox.test'
-    aliases:
-      - 'dreambox.test'
-      - '*.dreambox.test'
-    subdomains:
-      app: 'app/'
-      help: 'app/help/'
-    ssl: true
-```
-
-### Other Usage Options
-
 To use this box with an existing project, add the following to your Vagrantfile:
 
 ```ruby
@@ -190,16 +12,180 @@ config.vm.box = "goodguyry/dreambox"
 vagrant init goodguyry/dreambox
 ```
 
-With either of these last two options, take care to set up your Vagrantfile like [the example][example] provided.
+### Box Configuration
 
-## MySQL Setup (Optional)
+Dreambox is configured via a `vm-config.yml` file in the project root (the same directory as the `Vagrantfile`).
 
-To set a password for the root mysql user, run `mysql_secure_installation` from within the VM.
+However, if you'd prefer to place the configuration file in a sub-directory, or give it a different name, declare a `config_file` variable at the top of the `Vagrantfile` (outside of the Vagrant config block) and give it the path to your config file.
 
-```shell
-vagrant up
-vagrant ssh
-mysql_secure_installation
+```ruby
+# Default: vm-config.yml
+config_file = 'vm-config.yml-example'
+
+Vagrant.configure(2) do |config|
+...
+end
 ```
 
-[example]: ../blob/master/Vagrantfile-example
+#### Global settings
+
+`name`  
+Default: `'dreambox'`  
+> The box name, used for the SSL certificate and key names.
+
+```yaml
+name: 'dreambox'
+```
+
+`php`  
+Default: `'70'`  
+Options: `56`, `70`, `71`  
+> The version of PHP to be used for all sites; can be overridden by a site's `php` value.
+
+```yaml
+php: '56' # can be a string or integer
+```
+
+`ssl`  
+Default: `false`   
+> Enable/disable SSL for all sites; can be overridden by a site's `ssl` value.
+
+```yaml
+ssl: false
+```
+
+#### Site settings
+
+Site configuration is held in a YAML dictionary, each representing one site to be created. The root of each dictionary is the site name.
+
+```yaml
+sites:
+  'dreambox':
+    host: 'www.dreambox.test' # required
+    root: 'dreambox.com' # required
+    sync: 'web/' # required
+    user: 'db_user' # required
+    group: 'db_group'
+    public: 'public_html'
+    aliases:
+      - 'dreambox.test'
+    subdomains:
+      app: 'app/'
+      help: 'app/help/'
+    ssl: true
+```
+
+**Required**
+
+`host`  
+> The main hostname for the site; used as the virutal host's `ServerName`. If SSL is enabled, this will also be added to the SSL certificate. 
+
+```yaml
+host: 'www.dreambox.test'
+```
+
+`root`  
+> The site's root directory, generally the site's full domain. Used as the `destination` parameter for the [Vagrant synced folder][synced_folder].
+
+```yaml
+root: 'dreambox.com'
+```
+
+`sync`  
+> The local path to the site files, relative to the project root. Used at the `source` parameter for the [Vagrant synced folder][synced_folder]. Trailing slash is not required.
+
+```yaml
+sync: 'web/'
+```
+
+`user`  
+> The site's DreamHost username.
+
+```yaml
+user: 'db_user'
+```
+
+**Optional**
+
+`php`  
+Default: `'70'`  
+Options: `56`, `70`, `71`  
+> The version of PHP to be used for this site; this will override any globally set value.
+
+```yaml
+php: '56'
+```
+
+`ssl`  
+> A boolean value for whether or not to enable SSL for this site. This value will override any globally set value.
+
+```yaml
+ssl: true
+```
+
+`aliases`  
+> A list of values used as the virtual host's `ServerAlias`. If SSL is enabled, these will also be added to the SSL certificate.
+
+```yaml
+aliases:
+  - 'dreambox.test'
+  - '*.dreambox.test'
+
+# - or -
+
+aliases: [ 'dreambox.test', '*.dreambox.test' ]
+```
+
+`public`  
+> The name of the directory from which the site's files will be served, if different from `root`.
+
+```yaml
+public: 'public_html'
+```
+
+`subdomains`  
+> A dictionary of `key:value` pairs describing the subdomains to create for the site, with the `key` being the subdomain name and the `value` being the directory path relative to `root`. If SSL is enabled, subdomains will be added to the SSL certificate. Trailing slash is not required.
+
+```yaml
+subdomains:
+  app: 'app/'
+  help: 'app/help/'
+
+# - or -
+
+subdomains: { app: 'app/', help: 'app/help/' }
+```
+
+`group`  
+Default: `'dreambox'`  
+> The group to which `user` belongs.
+
+```yaml
+group: 'db_group'
+```
+
+### Example `vm-config.yaml`
+
+```yaml
+name: 'dreambox'
+php: '7'
+ssl: true
+
+sites:
+  'dreambox':
+    host: 'www.dreambox.test'
+    root: 'dreambox.com'
+    sync: 'web/'
+    user: 'db_user'
+    group: 'my_group'
+    public: 'public_html'
+    aliases:
+      - 'dreambox.test'
+    subdomains:
+      app: 'app/'
+      help: 'app/help/'
+```
+
+See the [test configurations](../blob/0.3.0-base/tests/configs/) for more examples.
+
+[synced_folder]: https://www.vagrantup.com/docs/synced-folders/basic_usage.html
