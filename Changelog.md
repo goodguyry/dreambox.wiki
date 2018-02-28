@@ -1,4 +1,48 @@
-**BREAKING CHANGES on 0.2.x: See [Upgrading-Dreambox](Upgrading-Dreambox)**
+## 0.3.0-beta-1
+
+**BREAKING CHANGES in 0.3.x: See [Upgrading-Dreambox](Upgrading-Dreambox)**
+
+### SSL
+- Sets up a Certificate Authority (no more self-signed certificates).
+- Uses subjectAltName for all hosts.
+	- [commonName matching is deprecated](https://groups.google.com/a/chromium.org/forum/m/#!topic/security-dev/IGT2fLJrAeo)
+
+### Apache
+
+- Uses ndn-apache2 `(2.2.31-5)`
+
+### General
+
+- Uses Dreamhost NDN repositories.
+	- Prefixed with `ndn-` in `dpkg -l`
+- Updates Ubuntu to 14.04.5
+- Corrects user home directory permissions.
+- Adds ability to create multiple vhosts during vagrant up (#5).
+- Updates MySQL to `5.6.33`
+
+### PHP
+
+- Updates PHP to versions `5.6.33`, `7.0.27`, and `7.1.13`
+- Adds the ability to choose between multiple PHP versions.
+- Adds the ability to run different PHP versions on each site.
+
+### Configuration
+
+- Moves configuration to external YAML file.
+- Adds subdomain support.
+- Adds support for public root.
+- Adds support for aliases.
+
+### Deprecated
+
+- No longer SSH into VM with specific user.
+
+**BREAKING CHANGES in 0.2.x: See [Upgrading-Dreambox](Upgrading-Dreambox)**
+
+## 0.2.4
+
+
+- Fixes an SSL bug ([#37](../issues/37))
 
 ## 0.2.4
 

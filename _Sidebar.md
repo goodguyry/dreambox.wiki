@@ -7,6 +7,8 @@
   - [Build with Vagrant](Building-Dreambox#build-with-vagrant)
   - [Build with Packer](Building-Dreambox#build-with-packer)
 - [Changelog](Changelog)
+  - [`0.3.0-beta-1`](Changelog#030-beta-1)
+  - [`0.2.4`](Changelog#024)
   - [`0.2.3`](Changelog#023)
   - [`0.2.2`](Changelog#022)
   - [`0.2.1`](Changelog#021)
