@@ -1,6 +1,6 @@
 ## Getting Started with Dreambox
 
-**If you'd like to help test Dreambox 0.3.0-beta, please see [the 0.3.0 configuration notes](0.3.0.md). The folloing information is for version =< 2.4**
+**If you'd like to help test Dreambox 0.3.0-beta, please see [the 0.3.0 configuration notes](0.3.0.md). The following information is for version =< 2.4**
 
 I recommend starting with [the example Vagrantfile][example] and going from there. 
 
