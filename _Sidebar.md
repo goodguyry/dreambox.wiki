@@ -2,6 +2,7 @@
 - [Getting Started](Home)
   - [Other Usage Options](Home#other-usage-options)
   - [MySQL Setup (optional)](Home#mysql-setup-optional)
+- [Trust SSL Certificates](SSL)
 - [Upgrading Dreambox](Upgrading-Dreambox)
   - [From `0.1.x` to `0.2.x`](Upgrading-Dreambox#upgrading-from-01x-to-02x)
   - [To `0.3.x`](0.3.0.md)
