@@ -27,11 +27,7 @@
 
 - GENERAL: Corrects user home directory permissions.
 
-### Deprecated:
-
-- SSH: No longer SSH into VM with specific user.
-
-**BREAKING CHANGES in 0.2.x: See [Upgrading-Dreambox](Upgrading-Dreambox)**
+> **BREAKING CHANGES in 0.2.x: See [Upgrading-Dreambox](Upgrading-Dreambox)**
 
 ## 0.2.4
 
