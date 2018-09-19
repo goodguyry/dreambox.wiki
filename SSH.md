@@ -1,5 +1,24 @@
-`ssh user@domain.com`
+## SSH into Dreambox
+
+The default `vagrant` user still exists, so you can use `vagrant ssh` to log into Dreambox.
+
+However, you can also log in with a username you've had created via the `vm-config`.
+
+Given the following values in the site's config object:
+
+```yaml
+sites:
+	'dreambox':
+		host: 'dreambox.test'
+		user: 'db_user'
+```
+
+The login command would be:
+
+`ssh db_user@dreambox.test`  
 Password: `vagrant`
+
+All users have passwordless `sudo`.
 
 ## Host key verification failed
 
