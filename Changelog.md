@@ -1,57 +1,56 @@
 ## 0.3.0-beta-1
 
+```
 **BREAKING CHANGES in 0.3.x: See [Upgrading-Dreambox](Upgrading-Dreambox)**
+```
 
-### New:
-
-- GENERAL: Uses Dreamhost NDN repositories.
-	- Prefixed with `ndn-` in `dpkg -l`
-- GENERAL: Adds ability to create multiple vhosts during vagrant up (#5).
-- PHP: Adds the ability to choose between multiple PHP versions.
-- PHP: Adds the ability to run different PHP versions on each site.
-- CONFIGURATION: Moves configuration to external YAML file.
-- CONFIGURATION: Adds subdomain support.
-- CONFIGURATION: Adds support for public root.
-- CONFIGURATION: Adds support for aliases.
-
-### Updated:
-
-- GENERAL: Updates Ubuntu to 14.04.5
-- GENERAL: Updates MySQL to `5.6.33`
-- PHP: Updates PHP to versions `5.6.33`, `7.0.27`, and `7.1.13`
-- SSL: Sets up a Certificate Authority (no more self-signed certificates).
-- SSL: Uses subjectAltName for all hosts.
+- ADDED: Uses Dreamhost NDN repositories ([#36](../../issues/36))
+  - Prefixed with `ndn-` in `dpkg -l`
+- ADDED: Create multiple vhosts during vagrant up ([#5](../../issues/5))
+- ADDED: Choose between multiple PHP versions
+- ADDED: Run more than one version of PHP
+- ADDED: Certificate Authority (no more self-signed certificates) ([#54](../../issues/54))
+- ADDED: Subdomain support
+- ADDED: Support for a public root
+- ADDED: Support for host aliases
+- ADDED: `.dreambox` directory
+- CHANGED: Moves configuration to external YAML file
+- CHANGED: Updates Ubuntu to `14.04.5`
+- CHANGED: Updates MySQL to `5.6.33`
+- CHANGED: Updates PHP to versions `5.6.33`, `7.0.27`, and `7.1.13`
+- CHANGED: Build scripts improved for a more streamlined VM.
+- FIXED: Corrects user home directory permissions.
+- FIXED: Uses `subjectAltName` for all hosts
 	- [commonName matching is deprecated](https://groups.google.com/a/chromium.org/forum/m/#!topic/security-dev/IGT2fLJrAeo)
 
-### Fixed:
+```
+** BREAKING CHANGES on 0.2.x: See [Upgrading-Dreambox](Upgrading-Dreambox) **
+```
 
-- GENERAL: Corrects user home directory permissions.
+## 0.2.5
 
-> **BREAKING CHANGES in 0.2.x: See [Upgrading-Dreambox](Upgrading-Dreambox)**
-
-## 0.2.4
-
-
-- Fixes an SSL bug ([#37](../issues/37))
+- ADDED: A message about testing Dreambox `0.3.0-beta`
 
 ## 0.2.4
 
-- FIXED: SSL no longer automatically enabled ([#37](../issues/37))
+- FIXED: SSL no longer automatically enabled ([#37](../../issues/37))
 
 ## 0.2.3
 
-- ADDED: Git ([@jbtule](../../../jbtule))
-- ADDED: Ruby 1.8 ([@jbtule](../../../jbtule))
-- ADDED: Public folder setting ([@jbtule](../../../jbtule))
-- ADDED: Passwordless `sudo` for all users
-- ADDED: Log in with provisioned user
-- CHANGED: Reverts `useradd` removal ([@jbtule](../../../jbtule))
-- FIXED: Invalid MySQL socket path ([#25](../issues/25)) ([@meowsus](../../../meowsus))
-- FIXED: Sets correct sync folder permissions
+- ADDED: Git ([#23](../../pull/23))
+- ADDED: Ruby 1.8 ([#23](../../pull/23))
+- ADDED: Public folder setting ([#23](../../pull/23))
+- ADDED: Passwordless `sudo` for all users ([#23](../../pull/23))
+- ADDED: Log in with provisioned user ([#23](../../pull/23))
+- CHANGED: Reverts `useradd` removal ([#23](../../pull/23))
+- FIXED: Invalid MySQL socket path ([#26](../../pull/26))
+- FIXED: Sets correct sync folder permissions ([#23](../../pull/23))
+
+Thanks to [@jbtule](https://github.com/jbtule) and [@meowsus](https://github.com/meowsus).
 
 ## 0.2.2
 
-- ADDED: Initial SSL support
+- ADDED: Initial SSL support ([#1](../../issues/1))
 - CHANGED: Updates MySQL to use readline
 - CHANGED: Updates PHP to `5.6.29`
 - CHANGED: Updates Apache to `2.2.31`
@@ -68,12 +67,14 @@
 
 - ADDED: Example Vagrantfile
 - ADDED: Packaged Vagrantfile to simplify the setup process
-- CHANGED: The main sync folder for the web root is now created automatically
+- CHANGED: The main sync folder for the web root is now created automatically ([#7](../../issues/7))
 - CHANGED: `user_setup` is now automatically run during `vagrant up`
-- FIXED: Fixed MySQL autostart ([#9](../issues/9)) ([@NReilingh](../../../NReilingh))
+- FIXED: Fixed MySQL autostart ([#9](../../issues/9))
 - FIXED: Build error when `dropbox_pre` isn't found
-- REMOVED: Removes ModSecurity
+- REMOVED: Removes ModSecurity ([#10](../../issues/10))
 - REMOVED: `user_setup` no longer creates a user
+
+Thanks to [@NReilingh](https://github.com/NReilingh).
 
 ## 0.1.1
 
@@ -83,10 +84,10 @@
 - CHANGED: Disabled Sendfile [mitchellh/vagrant#351 (comment)](https://github.com/mitchellh/vagrant/issues/351#issuecomment-1339640)
 - CHANGED: Restructured source files and development workflow
 - CHANGED: Enabled and loaded shared Apache modules
-- FIXED: An issue preventing sites from displaying when accessed via IP address
+- FIXED: An issue preventing sites from displaying when accessed via IP address ([#4](../../issues/4))
 - FIXED: Broken MySQL build script
 - FIXED: PROJECT_ROOT variable used by `user_setup`
-- FIXED: Broken package source URLs
+- FIXED: Broken package source URLs ([#3](../../issues/3))
 
 ## 0.1.0
 
