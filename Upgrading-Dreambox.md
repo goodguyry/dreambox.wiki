@@ -1,6 +1,6 @@
 ## Upgrading to `0.3.x`
 
-See the [0.3.0 documentation](0.3.0.md) for information about upgrading to 0.3.x
+See the [0.3.0 documentation](0.3.0) for information about upgrading to 0.3.x
 
 ## Upgrading from `0.1.x` to `0.2.x`
 
