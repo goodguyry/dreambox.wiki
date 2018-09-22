@@ -13,6 +13,6 @@ The `vagrant` user is granted permissions on all databases created during provis
 
 Visit [dream.box/phpmyadmin/](http://dream.box/phpmyadmin/)
 
-| Host        | Username  | Password |
-|:-----------:|:---------:|:--------:|
-| `127.0.0.1` | `vagrant` | vagrant  |
+| Host        | Username  | Password  |
+|:-----------:|:---------:|:---------:|
+| `127.0.0.1` | `vagrant` | `vagrant` |
