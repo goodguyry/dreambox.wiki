@@ -2,7 +2,7 @@
 
 The [dream.box](http://dream.box) host is automatically created and hosts Dreambox-related tools for easy access.
 
-After configuring your VM and running `vagrant up`, visit http://dream.box.
+After configuring your VM and running `vagrant up`, add `dream.box` to your `hosts` file and visit http://dream.box.
 
 Available shortcuts:
 - Visit phpMyAdmin
