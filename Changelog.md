@@ -1,8 +1,15 @@
-## 0.3.0-beta-1
+## 0.3.0-beta-2
 
 ```
 **BREAKING CHANGES in 0.3.x: See [Upgrading-Dreambox](Upgrading-Dreambox)**
 ```
+
+ADDED: dream.box host for future "tools" page
+ADDED: Installs phpMyAdmin ([#6](../../issues/6))
+ADDED: The ability to create databases during provisioning
+ADDED: A vagrant database user
+
+## 0.3.0-beta-1
 
 - ADDED: Uses Dreamhost NDN repositories ([#36](../../issues/36))
   - Prefixed with `ndn-` in `dpkg -l`

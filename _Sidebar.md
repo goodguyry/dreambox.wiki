@@ -5,6 +5,8 @@
 - [Trust SSL Certificates](SSL)
 - [SSH into Dreambox](SSH)
 - [Apache Info](Apache)
+- [MySQL Info](MySQL)
+- [Admin Page](Admin-Page)
 - [Upgrading Dreambox](Upgrading-Dreambox)
   - [From `0.1.x` to `0.2.x`](Upgrading-Dreambox#upgrading-from-01x-to-02x)
   - [To `0.3.x`](0.3.0)
