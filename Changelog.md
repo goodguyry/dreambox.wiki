@@ -4,11 +4,11 @@
 **BREAKING CHANGES in 0.3.x: See [Upgrading-Dreambox](Upgrading-Dreambox)**
 ```
 
-ADDED: `dream.box` admin page and links
-ADDED: Installs phpMyAdmin ([#6](../../issues/6))
-ADDED: The ability to create databases during provisioning
-ADDED: A vagrant database user
-CHANGED: ca-chain.cert.pem is copied to the `dream.box` public folder
+- ADDED: `dream.box` admin page and links
+- ADDED: Installs phpMyAdmin ([#6](../../issues/6))
+- ADDED: The ability to create databases during provisioning
+- ADDED: A vagrant database user
+- CHANGED: ca-chain.cert.pem is copied to the `dream.box` public folder
 
 ## 0.3.0-beta-1
 
