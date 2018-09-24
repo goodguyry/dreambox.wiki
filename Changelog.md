@@ -4,6 +4,7 @@
 **BREAKING CHANGES in 0.3.x: See [Upgrading-Dreambox](Upgrading-Dreambox)**
 ```
 
+- ADDED: dream.box URL to motd
 - CHANGED: `user` config property is now `username`
 
 ## 0.3.0-beta-2
