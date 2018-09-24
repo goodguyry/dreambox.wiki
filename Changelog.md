@@ -1,4 +1,4 @@
-## 0.3.0-beta-2
+## 0.3.0-beta-3
 
 ```
 **BREAKING CHANGES in 0.3.x: See [Upgrading-Dreambox](Upgrading-Dreambox)**
