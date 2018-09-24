@@ -4,6 +4,10 @@
 **BREAKING CHANGES in 0.3.x: See [Upgrading-Dreambox](Upgrading-Dreambox)**
 ```
 
+- CHANGED: `user` config property is now `username`
+
+## 0.3.0-beta-2
+
 - ADDED: `dream.box` admin page and links
 - ADDED: Installs phpMyAdmin ([#6](../../issues/6))
 - ADDED: The ability to create a database during provisioning

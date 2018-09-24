@@ -10,7 +10,7 @@ Given the following values in the site's config object:
 sites:
     'dreambox':
         host: 'dreambox.test'
-        user: 'db_user'
+        username: 'db_user'
 ```
 
 The login command would be:
