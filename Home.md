@@ -43,7 +43,7 @@ vagrant up
 
 This will instantiate Dreambox and set up your sites, users, etc.
 
-When Vagrant is done provisioning Dreambox, **be sure to add `dream.box` to your `/etc/hosts` file**.
+When Vagrant is done provisioning Dreambox, **be sure to add `dream.box` to your `/etc/hosts` file**. I recommend using the [Vagrant::Ghost](https://github.com/10up/vagrant-ghost) or similar plugin to automate the host names for your sites, including dream.box.
 
 ### Example `vm-config.yaml`
 
