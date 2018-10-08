@@ -20,7 +20,7 @@ Apache config files are located at `/usr/local/dh/apache2/apache2-dreambox/`
 
 Each site gets it's own `.conf` file in `/usr/local/dh/apache2/apache2-dreambox/vhosts/`, but all share the same Apache instance.
 
-## Restart Apache:
+## Restart Apache
 
 ```shell
 sudo /etc/init.d/httpd2 restart

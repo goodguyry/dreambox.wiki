@@ -17,7 +17,7 @@ Visit [dream.box/phpmyadmin/](http://dream.box/phpmyadmin/)
 |:-----------:|:---------:|:---------:|
 | `127.0.0.1` | `vagrant` | `vagrant` |
 
-## Restart MySQL.
+## Restart MySQL
 
 ```shell
 sudo /etc/init.d/mysql restart
